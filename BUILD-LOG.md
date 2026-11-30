@@ -1,6 +1,6 @@
 # Build log
 
-A dated, honest log of what was built, what worked, and what was wrong. Newest first. Nothing here is a customer story: there are none yet.
+A dated log of what was built, what worked, and what was wrong. Newest first. Nothing here is a customer story: there are none yet.
 
 ## 2026-10-26 (evening): the rules, run on other people's data
 - **Why:** everything so far was tuned on one real history and invented examples. A friendly test. I took 2,000 random runs from a public set of 67,074 agent runs and judged every action with the starter rules, read-only.
@@ -22,7 +22,7 @@ A list of four ideas for `agentdryrun` arrived (from someone who read the projec
 - **What I built:** `scan`, because the pattern that wins in this space is *one command on your own machine that shows you something about yourself in seconds*, and because the engine already existed (importers, rules, judge, report).
 - **What I did not do:** a permission-allowlist generator ("approve less"). Anthropic reportedly made auto mode the default in August 2026 (secondary reports); that slot is taken by the platform itself.
 - **Tested on a real history, then fixed.** Run on one developer's real 90-day Claude Code history (about 11,000 tool calls) the first version said 2,130 actions needed approval and 25 would be refused. Most was noise from the tool itself: `curl | python -c` flagged as "pipe to shell", writes outside the working directory (extra directories are normal), `rm -rf` of a variable set one line earlier, here-document text read as commands. After fixes: 355 (3.2%) and 2. The two refusals were real force pushes to `main`. The lesson stays: **invented fixtures would have shown none of this**; the pack is still too coarse for other people's habits, which is why the report says so on its first screen.
-- **Honest expectation:** stars cannot be promised and are not bought. A decent tool in a crowded corner gets tens to hundreds; the realistic upside is that this is the first tool in its slot with a *judgement* (what would your rules have stopped) rather than a bill. No customers, no known users yet.
+- **Expectation:** stars cannot be promised and are not bought. A decent tool in a crowded corner gets tens to hundreds; the realistic upside is that this is the first tool in its slot with a *judgement* (what would your rules have stopped) rather than a bill. No customers, no known users yet.
 
 ## 2026-10-25 (later): fewer steps to the first report
 - **Why:** every way in still needed either code in the agent, an export, or a hand-written rules file. Three additions remove one step each: record MCP calls without touching anything (`mcp-record`), draft the rules from what was seen (`suggest-rules`), and a JavaScript recorder.
@@ -40,7 +40,7 @@ A list of four ideas for `agentdryrun` arrived (from someone who read the projec
 ## 2026-10-24 (late night): the recorder
 - **Why:** every way in so far needed an export or a hand-made CSV. The shortest path from "I have an agent" to "show me what it would have needed approval for" is two lines of code around its tool functions.
 - **Built** `omnios.record.Recorder`, a front-office example with rules, and `pyproject.toml` so `pip install git+...` works. Checked the install in a clean virtual environment and ran `omnios`, `omnios-verify` and `Recorder` from another directory.
-- **Honest limits, also in the README:** it records attempts, not outcomes or approvals; a tool you forget to wrap is invisible; it is a measuring tool, not a security control.
+- **Limits, also in the README:** it records attempts, not outcomes or approvals; a tool you forget to wrap is invisible; it is a measuring tool, not a security control.
 - The example agent is a script replaying invented calls. It is **not** a customer and the numbers in the example report say nothing about real agents.
 - Still pending: the name (see the entry below), and a first real user.
 

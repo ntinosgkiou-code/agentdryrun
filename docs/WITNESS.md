@@ -101,7 +101,7 @@ Monthly: `python -m agentdryrun witness report --config witness/witness.json --m
 | Someone sends a forged checkpoint to the witness | 403, not recorded: a stranger cannot make a customer's report say ALERT |
 | The witness key is lost or leaked | register a new witness key (a change recorded in the ledger); old cosignatures stay valid for what they signed |
 
-## 9. Honest limits of this implementation
+## 9. Limits of this implementation
 
 - The push protocol is modelled on the C2SP witness `add-checkpoint` idea but is **our own JSON format**, not wire-compatible with third-party witnesses. `cosignature/v1` signatures follow the published description and have only been tested against this code.
 - No authentication on `add-checkpoint` (it needs none: only validly signed, consistent checkpoints do anything), but also **no rate limiting**: put the witness behind a reverse proxy.

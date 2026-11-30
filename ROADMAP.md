@@ -1,6 +1,6 @@
 # Roadmap
 
-Honest status, updated as things ship. Checked = in this repository and tested.
+Status, updated as things ship. Checked = in this repository and tested.
 
 ## Done
 - [x] Offline verifier, one file, standard library only (`verify.py`)
