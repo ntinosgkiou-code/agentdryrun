@@ -60,8 +60,8 @@ Tuning rules on one person's history is a friendly test, so I ran the starter pa
 public set of 67,074 OpenHands trajectories ([method and results](docs/VALIDATION-PUBLIC-RUNS.md)):
 
 - The first run flagged 133 actions. That was a bug in my study script (a trailing newline in the parsed project
-  path made every in-project `rm -rf` look like it was outside the project). After fixing it: 49 flags, and 14 of them were false alarms in my rules (SQL text inside a `python -c` test read as a
-  destructive query, a `grep` pattern read as a secret file, `rm -rf *` after `cd /tmp/x` read as deleting the
+  path made every in-project `rm -rf` look like it was outside the project). After fixing it: 49 flags, and 14 of them
+  were false alarms in my rules (SQL text inside a `python -c` test read as a destructive query, a `grep` pattern read as a secret file, `rm -rf *` after `cd /tmp/x` read as deleting the
   project, `nc` to localhost read as remote access). Fixed in 0.8.1, each with a regression test.
 - After the fixes: 35 flags in 121,219 actions (0.03%). All are what the rules intend, and harmless inside those
   sandboxes.
@@ -79,6 +79,19 @@ The same engine judges any agent's tool calls. [docs/GUIDE.md](docs/GUIDE.md) co
 - `verify.py`, a single-file offline verifier for signed, Merkle-tree evidence bundles (RFC 9162, Ed25519), and the
   witness service that refuses rewritten logs. These are the open half of
   [OmniOS](https://github.com/ntinosgkiou-code/omnios).
+
+## In CI
+
+```yaml
+- uses: ntinosgkiou-code/agentdryrun@v0.9.0
+  with:
+    rules: rules.json
+    events: tests/agent-events.jsonl   # recorded by your tests, or a trace export
+    max-refused: 0                     # fail if any action would be refused
+```
+
+The Action writes a summary table, uploads the HTML report and exits with code 4 when a limit is exceeded. Its own
+CI runs it on Linux and Windows, including the case where it must fail.
 
 ## Layout
 
